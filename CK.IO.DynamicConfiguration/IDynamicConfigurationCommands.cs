@@ -7,7 +7,7 @@ namespace CK.IO.DynamicConfiguration;
 
 /// <summary>
 /// Changes a value of the configuration of an application (<see cref="ICommandTargetParty.TargetPartyFullName"/>: a
-/// local party of the application) while it runs: a property that its code can change (a <c>[ConfigurationLevel( Run )]</c>
+/// local party of the application) while it runs: a property that its code can change (a <c>[Run]</c>
 /// property of an App singleton) and that its configuration doesn't restrict. The change is kept: the application starts
 /// with it, unless its configured value changed since then (the latest decision wins).
 /// </summary>

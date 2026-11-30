@@ -1,7 +1,7 @@
 # CK.IO.DynamicConfiguration
 
 The commands of the dynamic configuration of an application: the values that its code can change while it runs (the
-`[ConfigurationLevel( Run )]` properties of its singletons, see CK.Cris.DynamicConfiguration that handles them).
+`[Run]` properties of its singletons, see CK.Cris.DynamicConfiguration that handles them).
 
 - `IGetRunPropertiesQCommand`: the properties of an application that can be changed, with their current value.
 - `IConfigurePropertyCommand`: changes one of them. The values are texts (invariant culture, as in the configuration):
