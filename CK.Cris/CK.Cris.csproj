@@ -5,7 +5,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CK.Globalization" Version="8.0.0-0.uc.4.ci.60" />
-    <PackageReference Include="CK.StObj.Model" Version="37.0.0-0.uc.4.ci.118" />
+    <PackageReference Include="CK.Globalization" Version="8.0.0-0.uc.4.ci.62" />
+    <PackageReference Include="CK.StObj.Model" Version="37.0.0-0.uc.4.ci.120" />
   </ItemGroup>
 </Project>
