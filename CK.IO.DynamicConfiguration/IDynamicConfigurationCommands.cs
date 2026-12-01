@@ -14,8 +14,8 @@ namespace CK.IO.DynamicConfiguration;
 public interface IConfigurePropertyCommand : ICommand<ICrisBasicCommandResult>, ICommandTargetParty, ICommandAuthCritical
 {
     /// <summary>
-    /// Gets or sets the path of the property: its section in the singletons of the App, then its name (':' separated),
-    /// as in the configuration ("Singletons:CrisExecutionHost:ParallelRunnerCount").
+    /// Gets or sets the path of the property: the name of its configurable singleton or real object, then its name
+    /// (':' separated), as in the configuration ("CrisExecutionHost:ParallelRunnerCount").
     /// </summary>
     string PropertyPath { get; set; }
 
@@ -47,7 +47,7 @@ public interface IGetRunPropertiesQCommand : ICommand<IList<IRunPropertyInfo>>, 
 public interface IRunPropertyInfo : IPoco
 {
     /// <summary>
-    /// Gets or sets the path of the property ("Singletons:CrisExecutionHost:ParallelRunnerCount").
+    /// Gets or sets the path of the property ("CrisExecutionHost:ParallelRunnerCount").
     /// </summary>
     string Path { get; set; }
 

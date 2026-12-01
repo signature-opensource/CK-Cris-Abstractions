@@ -15,7 +15,7 @@ Both are party commands (`ICommandTargetParty`: the target is a local party of t
 var c = pocos.Create<IConfigurePropertyCommand>( c =>
 {
     c.TargetPartyFullName = "Sample/Auth3/$Auth3/#Dev";
-    c.PropertyPath = "Singletons:CrisExecutionHost:ParallelRunnerCount";
+    c.PropertyPath = "CrisExecutionHost:ParallelRunnerCount";
     c.CurrentValue = "2";
     c.Value = "4";
 } );
