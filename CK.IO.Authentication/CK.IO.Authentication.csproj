@@ -5,6 +5,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\CK.IO.Auth\CK.IO.Auth.csproj" />
-    <PackageReference Include="CK.AuthenticationInfo" Version="15.0.0-0.uc-linux" />
+    <PackageReference Include="CK.AuthenticationInfo" Version="15.0.0-0.uc-linux.0.ci.12" />
   </ItemGroup>
 </Project>
