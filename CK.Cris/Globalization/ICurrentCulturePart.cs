@@ -4,7 +4,12 @@ namespace CK.Cris;
 
 /// <summary>
 /// Command or Event part that specifies the <see cref="CurrentCultureInfo"/>.
+/// <para>
+/// Its ambient value is the one of the <see cref="ICultureAmbientValues"/>: a command or an event that has this part
+/// brings them.
+/// </para>
 /// </summary>
+[AlsoRegisterType<ICultureAmbientValues>]
 public interface ICurrentCulturePart : ICrisPocoPart
 {
     /// <summary>
