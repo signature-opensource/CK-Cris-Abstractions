@@ -288,8 +288,9 @@ supported.
 
 ## The abstractions name their engine in a string, and do nothing without it.
 
-Eight of the attributes here - the seven handler ones and `[AmbientServiceValue]` - are a
-`ContextBoundDelegationAttribute` whose argument is a type name in another assembly:
+Eight of the attributes here - the seven handler ones and `[AmbientServiceValue]` - are an
+`EngineAttribute` whose argument is a type name in another assembly (and `CrisDirectory` carries a ninth
+one, `[CrisDirectoryEngine]`):
 
 ```csharp
 public CommandHandlerAttribute( [CallerFilePath] string? fileName = null, [CallerLineNumber] int lineNumber = 0 )
@@ -298,8 +299,12 @@ public CommandHandlerAttribute( [CallerFilePath] string? fileName = null, [Calle
 
 That is a deliberate one-way coupling: this package has no reference to the engine, and the engine is
 resolved by name at setup time. The practical consequence is that a project consuming only these
-declarations compiles fine, produces no generated code, and silently has no handlers - `CrisDirectory`
-is abstract, its implementation is generated, and `ICrisPocoModel.Handlers` comes from the same pass.
+declarations compiles fine; its build fails only because `CK.Cris` requires its engine
+(`[assembly: RequiredEngine( "CK.Cris.Engine" )]`) - `CrisDirectory` is abstract, its implementation is
+generated, and `ICrisPocoModel.Handlers` comes from the same pass.
+
+A handler method can be declared by a base class or an interface of the service that handles it, and an
+`[AmbientServiceValue]` by a part: they apply where a type that inherits them does. They must be public.
 
 The `[CallerFilePath]` and `[CallerLineNumber]` on the seven handler constructors are not
 diagnostics-by-accident either: they end up on `ICrisPocoModel.IHandler.FileName` and `LineNumber`, so
@@ -311,7 +316,8 @@ their presence directly.
 
 ## Requires
 
-- `CK.StObj.Model` for `IPoco`, `IAutoService`, `IRealObject`, `AmbientServiceHub`,
-  `ContextBoundDelegationAttribute` and the `[CKTypeDefiner]` / `[CKTypeSuperDefiner]` markers.
+- `CK.StObj.Model` for `IPoco`, `IAutoService`, `IRealObject`, `AmbientServiceHub`, `EngineAttribute`,
+  the `ContextBoundDelegationAttribute` of `CrisDirectory` and the `[CKTypeDefiner]` / `[CKTypeSuperDefiner]`
+  markers.
 - [CK.Globalization](https://github.com/signature-opensource/CK-Globalization/blob/stable/CK.Globalization/README.md)
   for `UserMessage`, `UserMessageCollector`, `ExtendedCultureInfo` and `CurrentCultureInfo`.
