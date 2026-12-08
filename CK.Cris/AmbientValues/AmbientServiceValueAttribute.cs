@@ -1,6 +1,5 @@
 using CK.Core;
 using CK.Cris.AmbientValues;
-using CK.Setup;
 using System;
 
 namespace CK.Cris;
@@ -28,7 +27,7 @@ namespace CK.Cris;
 /// </para>
 /// </summary>
 [AttributeUsage( AttributeTargets.Property )]
-public sealed class AmbientServiceValueAttribute : ContextBoundDelegationAttribute, INullInvalidAttribute
+public sealed class AmbientServiceValueAttribute : EngineAttribute, INullInvalidAttribute
 {
     /// <summary>
     /// Initializes a new <see cref="AmbientServiceValueAttribute"/>.

@@ -1,4 +1,4 @@
-using CK.Setup;
+using CK.Core;
 using System;
 using System.Runtime.CompilerServices;
 
@@ -16,7 +16,7 @@ namespace CK.Cris;
 /// </para>
 /// </summary>
 [AttributeUsage( AttributeTargets.Method, AllowMultiple = false, Inherited = false )]
-public sealed class IncomingValidatorAttribute : ContextBoundDelegationAttribute
+public sealed class IncomingValidatorAttribute : EngineAttribute
 {
     /// <summary>
     /// Initializes a new <see cref="IncomingValidatorAttribute"/>.

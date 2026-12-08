@@ -1,5 +1,4 @@
 using CK.Core;
-using CK.Setup;
 using System;
 using System.Runtime.CompilerServices;
 
@@ -11,7 +10,7 @@ namespace CK.Cris;
 /// have validated the command.
 /// </summary>
 [AttributeUsage( AttributeTargets.Method, AllowMultiple = false, Inherited = false )]
-public sealed class ConfigureAmbientServicesAttribute : ContextBoundDelegationAttribute
+public sealed class ConfigureAmbientServicesAttribute : EngineAttribute
 {
     /// <summary>
     /// Initializes a new <see cref="ConfigureAmbientServicesAttribute"/>.

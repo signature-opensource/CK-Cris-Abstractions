@@ -1,5 +1,4 @@
 using CK.Core;
-using CK.Setup;
 using System;
 using System.Runtime.CompilerServices;
 
@@ -12,7 +11,7 @@ namespace CK.Cris;
 /// scoped <see cref="IActivityMonitor"/> (that is optional).
 /// </summary>
 [AttributeUsage( AttributeTargets.Method, AllowMultiple = false, Inherited = false )]
-public sealed class RestoreAmbientServicesAttribute : ContextBoundDelegationAttribute
+public sealed class RestoreAmbientServicesAttribute : EngineAttribute
 {
     /// <summary>
     /// Initializes a new <see cref="ConfigureAmbientServicesAttribute"/>.

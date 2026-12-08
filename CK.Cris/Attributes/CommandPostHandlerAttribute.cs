@@ -1,4 +1,4 @@
-using CK.Setup;
+using CK.Core;
 using System;
 using System.Runtime.CompilerServices;
 
@@ -8,7 +8,7 @@ namespace CK.Cris;
 /// Decorates a method that is a command (or command part) post handler.
 /// </summary>
 [AttributeUsage( AttributeTargets.Method, AllowMultiple = false, Inherited = false )]
-public sealed class CommandPostHandlerAttribute : ContextBoundDelegationAttribute
+public sealed class CommandPostHandlerAttribute : EngineAttribute
 {
     /// <summary>
     /// Initializes a new <see cref="CommandPostHandlerAttribute"/>.

@@ -1,4 +1,4 @@
-using CK.Setup;
+using CK.Core;
 using System;
 using System.Runtime.CompilerServices;
 
@@ -8,7 +8,7 @@ namespace CK.Cris;
 /// Decorates a method that is a <see cref="IAbstractCommand"/> handler.
 /// </summary>
 [AttributeUsage( AttributeTargets.Method, AllowMultiple = false, Inherited = false )]
-public sealed class CommandHandlerAttribute : ContextBoundDelegationAttribute
+public sealed class CommandHandlerAttribute : EngineAttribute
 {
     /// <summary>
     /// Initializes a new <see cref="CommandHandlerAttribute"/>.
