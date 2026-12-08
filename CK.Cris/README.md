@@ -300,11 +300,16 @@ public CommandHandlerAttribute( [CallerFilePath] string? fileName = null, [Calle
 That is a deliberate one-way coupling: this package has no reference to the engine, and the engine is
 resolved by name at setup time. The practical consequence is that a project consuming only these
 declarations compiles fine; its build fails only because `CK.Cris` requires its engine
-(`[assembly: RequiredEngine( "CK.Cris.Engine" )]`) - `CrisDirectory` is abstract, its implementation is
-generated, and `ICrisPocoModel.Handlers` comes from the same pass.
+(`[assembly: RequiredEngine( "CK.Cris.Engine" )]`) - the content of the `CrisDirectory` is generated
+(its models), and `ICrisPocoModel.Handlers` comes from the same pass.
 
 A handler method can be declared by a base class or an interface of the service that handles it, and an
 `[AmbientServiceValue]` by a part: they apply where a type that inherits them does. They must be public.
+
+The seven handler attributes carry `[AlsoRegisterType<CrisDirectory>]`: an attribute class brings its types wherever
+it is used, so a type that has a handler (declared or inherited) brings the `CrisDirectory` in its App, even when
+the App lists single types. Excluding the `CrisDirectory` from such an App is an error. `[AmbientServiceValue]`
+doesn't: a Poco part can be plain data in an App without Cris.
 
 The `[CallerFilePath]` and `[CallerLineNumber]` on the seven handler constructors are not
 diagnostics-by-accident either: they end up on `ICrisPocoModel.IHandler.FileName` and `LineNumber`, so

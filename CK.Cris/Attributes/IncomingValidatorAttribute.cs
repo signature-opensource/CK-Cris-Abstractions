@@ -14,7 +14,12 @@ namespace CK.Cris;
 /// For commands, using "execution" services that are close to the execution of the command, should be avoided:
 /// to validate a command in the same Unit of Work as its execution, use <see cref="CommandHandlingValidatorAttribute"/> instead.
 /// </para>
+/// <para>
+/// It brings the <see cref="CrisDirectory"/> in the App of its type (<see cref="AlsoRegisterTypeAttribute{T}"/>): an App
+/// that has a handler always has the directory.
+/// </para>
 /// </summary>
+[AlsoRegisterType<CrisDirectory>]
 [AttributeUsage( AttributeTargets.Method, AllowMultiple = false, Inherited = false )]
 public sealed class IncomingValidatorAttribute : EngineAttribute
 {

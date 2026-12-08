@@ -9,7 +9,12 @@ namespace CK.Cris;
 /// The method is called in a background context before any [CommandHandlingValidator] and the [CommandHandler] method.
 /// It must be implemented on a singleton and accepts only singleton parameters with the exception of the
 /// scoped <see cref="IActivityMonitor"/> (that is optional).
+/// <para>
+/// It brings the <see cref="CrisDirectory"/> in the App of its type (<see cref="AlsoRegisterTypeAttribute{T}"/>): an App
+/// that has a handler always has the directory.
+/// </para>
 /// </summary>
+[AlsoRegisterType<CrisDirectory>]
 [AttributeUsage( AttributeTargets.Method, AllowMultiple = false, Inherited = false )]
 public sealed class RestoreAmbientServicesAttribute : EngineAttribute
 {

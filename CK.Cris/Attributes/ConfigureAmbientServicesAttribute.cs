@@ -8,7 +8,12 @@ namespace CK.Cris;
 /// Decorates a method that can configure <see cref="AmbientServiceHub"/> from a command or a command part.
 /// The method is called in the context of the endpoint that receive the command once the [IncomingValidator]
 /// have validated the command.
+/// <para>
+/// It brings the <see cref="CrisDirectory"/> in the App of its type (<see cref="AlsoRegisterTypeAttribute{T}"/>): an App
+/// that has a handler always has the directory.
+/// </para>
 /// </summary>
+[AlsoRegisterType<CrisDirectory>]
 [AttributeUsage( AttributeTargets.Method, AllowMultiple = false, Inherited = false )]
 public sealed class ConfigureAmbientServicesAttribute : EngineAttribute
 {

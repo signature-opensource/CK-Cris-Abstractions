@@ -19,7 +19,12 @@ namespace CK.Cris;
 /// When the validation concerns any aspect independent of the command execution itself, it is recommended to use
 /// the CommandSyntaxValidator.
 /// </para>
+/// <para>
+/// It brings the <see cref="CrisDirectory"/> in the App of its type (<see cref="AlsoRegisterTypeAttribute{T}"/>): an App
+/// that has a handler always has the directory.
+/// </para>
 /// </summary>
+[AlsoRegisterType<CrisDirectory>]
 [AttributeUsage( AttributeTargets.Method, AllowMultiple = false, Inherited = false )]
 public sealed class CommandHandlingValidatorAttribute : EngineAttribute
 {
