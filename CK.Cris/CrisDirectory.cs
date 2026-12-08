@@ -8,11 +8,14 @@ namespace CK.Cris;
 /// <para>
 /// Registering it is enough: the Poco types that Cris always needs are registered with it.
 /// </para>
+/// <para>
+/// Its content is generated: the engine (CK.Cris.Engine) emits the code that creates the directory of the App with its
+/// models and provides it to the services, before anyone gets it (no reflection at run time).
+/// </para>
 /// </summary>
 [CrisDirectoryEngine]
 [AlsoRegisterType<ICrisPocoPart, CK.Cris.AmbientValues.IAmbientValues, ICrisResultError>]
-[CK.Setup.ContextBoundDelegation( "CK.Setup.Cris.CrisDirectoryImpl, CK.Cris.Engine" )]
-public abstract class CrisDirectory : ISingletonAutoService
+public sealed class CrisDirectory : ISingletonAutoService
 {
     /// <summary>
     /// Gets the "Cris" tag.
@@ -20,10 +23,15 @@ public abstract class CrisDirectory : ISingletonAutoService
     public readonly static CKTrait CrisTag = ActivityMonitor.Tags.Register( "Cris" );
 
     /// <summary>
-    /// Infrastructure code not intended to be called by user code.
+    /// Initializes an empty directory. The directory of an App is created by its generated code, with its models.
     /// </summary>
-    /// <param name="models">The Cris types.</param>
-    protected CrisDirectory( IReadOnlyList<ICrisPocoModel> models )
+    public CrisDirectory()
+    {
+        CrisPocoModels = [];
+    }
+
+    // Called by the generated code of the App (an [UnsafeAccessor]).
+    CrisDirectory( IReadOnlyList<ICrisPocoModel> models )
     {
         CrisPocoModels = models;
     }
@@ -32,5 +40,4 @@ public abstract class CrisDirectory : ISingletonAutoService
     /// Gets all the Cris types indexed by their <see cref="ICrisPocoModel.CrisPocoIndex"/>.
     /// </summary>
     public IReadOnlyList<ICrisPocoModel> CrisPocoModels { get; }
-
 }
