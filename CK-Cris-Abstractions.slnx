@@ -5,7 +5,6 @@
   </Folder>
   <Project Path="CK.Cris/CK.Cris.csproj" />
   <Project Path="CK.IO.Actor/CK.IO.Actor.csproj" />
-  <Project Path="CK.IO.Auth.Basic/CK.IO.Auth.Basic.csproj" />
   <Project Path="CK.IO.Auth/CK.IO.Auth.csproj" />
   <Project Path="CK.IO.Authentication/CK.IO.Authentication.csproj" />
   <Project Path="CK.IO.Authentication.Basic/CK.IO.Authentication.Basic.csproj" />
