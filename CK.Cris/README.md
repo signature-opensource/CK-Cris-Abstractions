@@ -266,6 +266,30 @@ a command runs is a deployment detail). A command with the [`ICommandTargetParty
 part is a **party command**: it is addressed to the party named by its `TargetPartyFullName`, and many parties may
 handle it, each one for itself.
 
+## A frontier is what a channel lets in, and only the build reads it.
+
+A channel that receives commands from a caller it knows (a remote party) restricts what it reads with a **frontier**: a
+set of Poco compliant types whose roots are written (the commands, the Pocos allowed in a polymorphic field), the Poco
+type system computing its closure. A frontier value is `string|string[]|{ "Types", "ExcludedTypes" }`: a name
+("AllExchangeable", "None" or a named frontier), an assembly qualified type name, the glob of an assembly
+(`"*, CK.IO.UserManagement"`: its public and internal commands and Pocos), a union of them, and the exclusions.
+
+The named frontiers of an App are the `"Frontiers"` of the [`"Cris"` configurable singleton](CrisConfiguration.cs)
+(`CrisConfiguration`), shared by the Apps of a solution through the central `"Defaults": { "App": { "Cris": {...} } }`:
+
+```jsonc
+"Cris": {
+  "Frontiers": {
+    "Admin": [ "*, CK.IO.UserManagement", "Public" ],
+    "Public": { "Types": "AllExchangeable", "ExcludedTypes": [ "*, CK.IO.AppIdentity.Enlistment" ] }
+  }
+}
+```
+
+A frontier is a `[Compile]` value: the build (CK.Cris.Engine) evaluates it with the types of each App that references
+it and compiles it as a run time filter ("Frontier:{Name}" for a named one); the channels receive the names of their
+filters, never the frontier itself.
+
 ## An event is caller-only until an attribute says otherwise.
 
 Emitting an event needs [`ICrisCommandContext`](ICrisCommandContext.cs) as a handler parameter, and by
