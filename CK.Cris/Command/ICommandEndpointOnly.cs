@@ -12,6 +12,6 @@ namespace CK.Cris;
 /// The executors and the delayed command service refuse these commands; an endpoint never moves them to the background.
 /// </para>
 /// </summary>
-public interface ICommandEndpointOnly : ICommandPart
+public partial interface ICommandEndpointOnly : ICommandPart
 {
 }

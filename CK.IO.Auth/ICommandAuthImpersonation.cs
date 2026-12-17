@@ -6,6 +6,6 @@ namespace CK.Auth;
 /// Extends the basic <see cref="ICommandAuthUnsafe"/> to add the <see cref="IAuthImpersonationPart.ActualActorId"/> field.
 /// </summary>
 [CKTypeDefiner]
-public interface ICommandAuthImpersonation : ICommandAuthUnsafe, IAuthImpersonationPart
+public partial interface ICommandAuthImpersonation : ICommandAuthUnsafe, IAuthImpersonationPart
 {
 }

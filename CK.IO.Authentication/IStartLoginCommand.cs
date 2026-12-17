@@ -11,7 +11,7 @@ namespace CK.IO.Authentication;
 /// A client can always start a login with this command, without knowing which method is behind the scheme.
 /// </para>
 /// </summary>
-public interface IStartLoginCommand : ICommand<RedirectedUrl>, ICommandAuthenticationSession, ICommandLoginUserData
+public partial interface IStartLoginCommand : ICommand<RedirectedUrl>, ICommandAuthenticationSession, ICommandLoginUserData
 {
     /// <summary>
     /// Gets or sets the login scheme ("Oidc.Azure" for instance).

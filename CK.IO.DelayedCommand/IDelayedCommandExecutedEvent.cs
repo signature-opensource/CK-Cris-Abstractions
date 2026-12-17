@@ -4,6 +4,6 @@ namespace CK.Cris;
 /// Event raised once a <see cref="IDelayedCommand"/> has been executed.
 /// </summary>
 [LocalEvent]
-public interface IDelayedCommandExecutedEvent : IEventSourceCommandPart, IPocoCommandExecutedPart, IEvent
+public partial interface IDelayedCommandExecutedEvent : IEventSourceCommandPart, IPocoCommandExecutedPart, IEvent
 {
 }

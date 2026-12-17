@@ -7,7 +7,7 @@ namespace CK.IO.Actor;
 /// <summary>
 /// Removes a member from a Group.
 /// </summary>
-public interface IRemoveMemberFromGroupCommand : ICommand<ICrisBasicCommandResult>, ICommandCurrentCulture, ICommandAuthNormal
+public partial interface IRemoveMemberFromGroupCommand : ICommand<ICrisBasicCommandResult>, ICommandCurrentCulture, ICommandAuthNormal
 {
     /// <summary>
     /// Gets or sets the group identifier.

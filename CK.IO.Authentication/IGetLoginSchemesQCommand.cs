@@ -12,6 +12,6 @@ namespace CK.IO.Authentication;
 /// Each scheme tells whether it can elevate an actor to the Critical level (its <see cref="ILoginSchemeInfo.CriticalLifetime"/>).
 /// </para>
 /// </summary>
-public interface IGetLoginSchemesQCommand : ICommand<IList<ILoginSchemeInfo>>
+public partial interface IGetLoginSchemesQCommand : ICommand<IList<ILoginSchemeInfo>>
 {
 }

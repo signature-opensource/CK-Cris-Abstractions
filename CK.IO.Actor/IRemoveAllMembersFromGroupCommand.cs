@@ -6,7 +6,7 @@ namespace CK.IO.Actor;
 /// <summary>
 /// Clears a group by removing all its members.
 /// </summary>
-public interface IRemoveAllMembersFromGroupCommand : ICommand<ICrisBasicCommandResult>, ICommandCurrentCulture, ICommandAuthNormal
+public partial interface IRemoveAllMembersFromGroupCommand : ICommand<ICrisBasicCommandResult>, ICommandCurrentCulture, ICommandAuthNormal
 {
     /// <summary>
     /// Gets or sets the group identifier.

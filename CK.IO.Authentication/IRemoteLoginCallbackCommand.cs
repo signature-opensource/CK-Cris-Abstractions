@@ -12,7 +12,7 @@ namespace CK.IO.Authentication;
 /// browser): a client never sends it.
 /// </para>
 /// </summary>
-public interface IRemoteLoginCallbackCommand : ICommand<ISessionResult>, ICommandAuthenticationSession
+public partial interface IRemoteLoginCallbackCommand : ICommand<ISessionResult>, ICommandAuthenticationSession
 {
     /// <summary>
     /// Gets or sets the state sent back by the provider: it identifies the pending login.

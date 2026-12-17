@@ -6,7 +6,7 @@ namespace CK.IO.Authentication;
 /// <summary>
 /// A login scheme of the Authentication Center: the answer of the <see cref="IGetLoginSchemesQCommand"/>.
 /// </summary>
-public interface ILoginSchemeInfo : IPoco
+public partial interface ILoginSchemeInfo : IPoco
 {
     /// <summary>
     /// Gets or sets the scheme name ("Basic", "Weak", "Passkey", "Oidc.Google", etc.).

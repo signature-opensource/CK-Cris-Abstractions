@@ -11,7 +11,7 @@ namespace CK.IO.Authentication;
 /// </para>
 /// </summary>
 [Internal]
-public interface IStartRemoteLoginOperationCommand : ICommand<RedirectedUrl>, ICommandPresentedSession
+public partial interface IStartRemoteLoginOperationCommand : ICommand<RedirectedUrl>, ICommandPresentedSession
 {
     /// <summary>
     /// Gets or sets the start login command (data: it is never executed).

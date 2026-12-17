@@ -13,7 +13,7 @@ namespace CK.IO.Authentication.Passkey;
 /// it: the <see cref="IPasskeyRegistrationCommand"/> must come from the same session.
 /// </para>
 /// </summary>
-public interface IStartPasskeyRegistrationCommand : ICommand<string>, ICommandAuthenticationSession, ICommandAuthCritical
+public partial interface IStartPasskeyRegistrationCommand : ICommand<string>, ICommandAuthenticationSession, ICommandAuthCritical
 {
     /// <summary>
     /// Gets or sets the name of the new passkey ("My phone"). When null, a default name is given.

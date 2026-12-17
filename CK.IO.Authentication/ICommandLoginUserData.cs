@@ -16,7 +16,7 @@ namespace CK.IO.Authentication;
 /// callback: the <see cref="IRemoteLoginCallbackCommand"/> doesn't carry them, the client cannot change them on the way.
 /// </para>
 /// </summary>
-public interface ICommandLoginUserData : ICommandPart
+public partial interface ICommandLoginUserData : ICommandPart
 {
     /// <summary>
     /// Gets free key/value data that come with the login.

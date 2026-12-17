@@ -7,7 +7,7 @@ namespace CK.IO.Authentication;
 /// Result of an internal session operation that may issue or clear a session: what the endpoint that received the
 /// session command applies (it issues the prepared secrets or clears its secrets).
 /// </summary>
-public interface ISessionOperationResult : IPoco
+public partial interface ISessionOperationResult : IPoco
 {
     /// <summary>
     /// Gets or sets the result of the session command. Null for an operation that has no result (logout).

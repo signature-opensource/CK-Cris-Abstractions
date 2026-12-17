@@ -13,6 +13,6 @@ namespace CK.Cris;
 /// and end with "Event".
 /// </para>
 /// </summary>
-public interface IEvent : ICrisPoco
+public partial interface IEvent : ICrisPoco
 {
 }

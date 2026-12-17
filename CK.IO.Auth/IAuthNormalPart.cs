@@ -7,6 +7,6 @@ namespace CK.Auth;
 /// (or <c>Critical</c>).
 /// </summary>
 [CKTypeDefiner]
-public interface IAuthNormalPart : IAuthUnsafePart
+public partial interface IAuthNormalPart : IAuthUnsafePart
 {
 }

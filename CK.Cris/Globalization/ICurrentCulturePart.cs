@@ -10,7 +10,7 @@ namespace CK.Cris;
 /// </para>
 /// </summary>
 [AlsoRegisterType<ICultureAmbientValues>]
-public interface ICurrentCulturePart : ICrisPocoPart
+public partial interface ICurrentCulturePart : ICrisPocoPart
 {
     /// <summary>
     /// Gets or sets the current culture name that must be used when handling

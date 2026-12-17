@@ -11,7 +11,7 @@ namespace CK.Cris;
 /// </para>
 /// </summary>
 [CKTypeDefiner]
-public interface IStandardResultPart : IPoco
+public partial interface IStandardResultPart : IPoco
 {
     /// <summary>
     /// Gets or sets whether the command succeeded or failed.

@@ -7,7 +7,7 @@ namespace CK.IO.Authentication.Passkey;
 /// session with the secrets prepared by the endpoint.
 /// </summary>
 [Internal]
-public interface IFinishPasskeyLoginOperationCommand : ICommand<ISessionOperationResult>, ICommandNextSessionSecrets
+public partial interface IFinishPasskeyLoginOperationCommand : ICommand<ISessionOperationResult>, ICommandNextSessionSecrets
 {
     /// <summary>
     /// Gets or sets the passkey login command (data: it is never executed).

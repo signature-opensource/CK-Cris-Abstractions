@@ -9,7 +9,7 @@ namespace CK.Cris;
 /// is. Many parties may handle the same party command, each one for itself.
 /// </para>
 /// </summary>
-public interface ICommandTargetParty : ICommandPart
+public partial interface ICommandTargetParty : ICommandPart
 {
     /// <summary>
     /// Gets or sets the full name of the target party.

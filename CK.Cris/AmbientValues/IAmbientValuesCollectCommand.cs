@@ -8,6 +8,6 @@ namespace CK.Cris.AmbientValues;
 /// the values.
 /// </para>
 /// </summary>
-public interface IAmbientValuesCollectCommand : ICommand<IAmbientValues>
+public partial interface IAmbientValuesCollectCommand : ICommand<IAmbientValues>
 {
 }

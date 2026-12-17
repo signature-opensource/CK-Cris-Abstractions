@@ -7,7 +7,7 @@ namespace CK.IO.Authentication;
 /// success, opens the session with the secrets prepared by the endpoint.
 /// </summary>
 [Internal]
-public interface ICompleteRemoteLoginOperationCommand : ICommand<ISessionOperationResult>, ICommandNextSessionSecrets
+public partial interface ICompleteRemoteLoginOperationCommand : ICommand<ISessionOperationResult>, ICommandNextSessionSecrets
 {
     /// <summary>
     /// Gets or sets the callback command built by the endpoint (data: it is never executed; its code is [Sensitive]).

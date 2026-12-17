@@ -6,7 +6,7 @@ namespace CK.IO.Actor;
 /// <summary>
 /// Adds a member to a Group.
 /// </summary>
-public interface IAddMemberToGroupCommand : ICommand<ICrisBasicCommandResult>, ICommandCurrentCulture, ICommandAuthNormal
+public partial interface IAddMemberToGroupCommand : ICommand<ICrisBasicCommandResult>, ICommandCurrentCulture, ICommandAuthNormal
 {
     /// <summary>
     /// Gets or sets the group identifier.

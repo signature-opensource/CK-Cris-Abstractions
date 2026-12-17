@@ -13,7 +13,7 @@ namespace CK.Auth;
 /// </para>
 /// </summary>
 [AlsoRegisterType<IAuthAmbientValues>]
-public interface IAuthUnsafePart : ICrisPocoPart
+public partial interface IAuthUnsafePart : ICrisPocoPart
 {
     /// <summary>
     /// Gets or sets the actor identifier.

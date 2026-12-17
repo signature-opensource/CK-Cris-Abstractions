@@ -7,7 +7,7 @@ namespace CK.IO.Authentication;
 /// that received the session command. Only the session key and the hashes of the secrets: the secrets never leave the
 /// endpoint.
 /// </summary>
-public interface ICommandPresentedSession : ICommandPart
+public partial interface ICommandPresentedSession : ICommandPart
 {
     /// <summary>
     /// Gets or sets the presented session key. Null when the caller presents no session.

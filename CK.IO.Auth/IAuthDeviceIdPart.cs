@@ -7,7 +7,7 @@ namespace CK.Auth;
 /// Extends the basic <see cref="IAuthUnsafePart"/> to add the <see cref="DeviceId"/> field.
 /// </summary>
 [CKTypeDefiner]
-public interface IAuthDeviceIdPart : IAuthUnsafePart
+public partial interface IAuthDeviceIdPart : IAuthUnsafePart
 {
     /// <summary>
     /// Gets or sets the device identifier.
