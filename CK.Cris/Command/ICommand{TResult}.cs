@@ -1,5 +1,3 @@
-using CK.Core;
-
 namespace CK.Cris;
 
 
@@ -12,10 +10,6 @@ namespace CK.Cris;
 /// </para>
 /// </summary>
 /// <typeparam name="TResult">Type of the expected result.</typeparam>
-public interface ICommand<out TResult> : IAbstractCommand
+public partial interface ICommand<out TResult> : IAbstractCommand
 {
-    /// <summary>
-    /// Required by the CKomposale framwork.
-    /// </summary>
-    [AutoImplementationClaim] public static TResult TResultType => default!;
 }

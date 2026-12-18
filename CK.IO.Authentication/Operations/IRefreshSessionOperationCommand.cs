@@ -7,6 +7,6 @@ namespace CK.IO.Authentication;
 /// to the ones prepared by the endpoint.
 /// </summary>
 [Internal]
-public interface IRefreshSessionOperationCommand : ICommand<ISessionOperationResult>, ICommandPresentedSession, ICommandNextSessionSecrets
+public partial interface IRefreshSessionOperationCommand : ICommand<ISessionOperationResult>, ICommandPresentedSession, ICommandNextSessionSecrets
 {
 }

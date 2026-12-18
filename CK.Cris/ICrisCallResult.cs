@@ -15,7 +15,7 @@ namespace CK.Cris;
 /// </para>
 /// </summary>
 [ExternalName( "CrisCallResult" )]
-public interface ICrisCallResult : IPoco
+public partial interface ICrisCallResult : IPoco
 {
     /// <summary>
     /// Gets or sets the error or result object (if any).

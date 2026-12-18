@@ -9,7 +9,7 @@ namespace CK.IO.Authentication;
 /// endpoint's <c>IAuthenticationSessionOpener</c>: locally on the authentication center, dispatched elsewhere.
 /// </summary>
 [Internal]
-public interface IOpenSessionOperationCommand : ICommand<ISessionOperationResult>, ICommandNextSessionSecrets
+public partial interface IOpenSessionOperationCommand : ICommand<ISessionOperationResult>, ICommandNextSessionSecrets
 {
     /// <summary>
     /// Gets or sets the login scheme.

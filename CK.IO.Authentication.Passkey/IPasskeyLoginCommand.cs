@@ -10,7 +10,7 @@ namespace CK.IO.Authentication.Passkey;
 /// The response is not secret: it is a signature over a challenge that can be used once.
 /// </para>
 /// </summary>
-public interface IPasskeyLoginCommand : ICommand<ISessionResult>, ICommandAuthenticationSession, ICommandLoginUserData
+public partial interface IPasskeyLoginCommand : ICommand<ISessionResult>, ICommandAuthenticationSession, ICommandLoginUserData
 {
     /// <summary>
     /// Gets or sets the response of the browser: <c>credential.toJSON()</c> of the <c>navigator.credentials.get</c>

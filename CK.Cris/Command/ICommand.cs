@@ -8,6 +8,6 @@ namespace CK.Cris;
 /// end with "Command".
 /// </para>
 /// </summary>
-public interface ICommand : IAbstractCommand
+public partial interface ICommand : IAbstractCommand
 {
 }

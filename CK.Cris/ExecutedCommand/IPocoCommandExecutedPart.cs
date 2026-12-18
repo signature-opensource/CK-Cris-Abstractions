@@ -8,7 +8,7 @@ namespace CK.Cris;
 /// <see cref="Initialize(IExecutedCommand)"/> can be used to initialize it.
 /// </summary>
 [CKTypeDefiner]
-public interface IPocoCommandExecutedPart : IPoco
+public partial interface IPocoCommandExecutedPart : IPoco
 {
     /// <summary>
     /// Gets the command that has been executed.

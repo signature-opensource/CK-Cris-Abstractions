@@ -6,6 +6,6 @@ namespace CK.Auth;
 /// Extends <see cref="ICommandAuthNormal"/> to ensure that the authentication level is <c>Critical</c>.
 /// </summary>
 [CKTypeDefiner]
-public interface IAuthCriticalPart : IAuthNormalPart
+public partial interface IAuthCriticalPart : IAuthNormalPart
 {
 }

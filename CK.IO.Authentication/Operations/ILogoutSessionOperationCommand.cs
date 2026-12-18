@@ -6,6 +6,6 @@ namespace CK.IO.Authentication;
 /// Internal operation of <see cref="ILogoutSessionCommand"/>: revokes the presented session.
 /// </summary>
 [Internal]
-public interface ILogoutSessionOperationCommand : ICommand<ISessionOperationResult>, ICommandPresentedSession
+public partial interface ILogoutSessionOperationCommand : ICommand<ISessionOperationResult>, ICommandPresentedSession
 {
 }

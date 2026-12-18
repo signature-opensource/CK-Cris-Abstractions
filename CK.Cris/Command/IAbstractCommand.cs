@@ -8,7 +8,7 @@ namespace CK.Cris;
 /// be used.
 /// </summary>
 [CKTypeSuperDefiner]
-public interface IAbstractCommand : ICrisPoco
+public partial interface IAbstractCommand : ICrisPoco
 {
     /// <summary>
     /// Redefined to expose a <see cref="ICrisCommandModel"/>.

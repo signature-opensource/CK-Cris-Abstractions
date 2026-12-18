@@ -15,6 +15,6 @@ namespace CK.Cris.AmbientValues;
 /// <see cref="IAmbientValuesCollectCommand"/> must set them.
 /// </para>
 /// </summary>
-public interface IAmbientValues : IPoco
+public partial interface IAmbientValues : IPoco
 {
 }

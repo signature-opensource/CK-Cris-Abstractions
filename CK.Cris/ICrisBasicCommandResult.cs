@@ -8,6 +8,6 @@ namespace CK.Cris;
 /// enough for a "basic result".
 /// </para>
 /// </summary>
-public interface ICrisBasicCommandResult : IStandardResultPart
+public partial interface ICrisBasicCommandResult : IStandardResultPart
 {
 }

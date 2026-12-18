@@ -11,7 +11,7 @@ namespace CK.Auth;
 /// from the authentication ambient service): command properties
 /// with these names are automatically configured.
 /// </summary>
-public interface IAuthAmbientValues : IAmbientValues
+public partial interface IAuthAmbientValues : IAmbientValues
 {
     /// <summary>
     /// Gets or sets the current user identifier.

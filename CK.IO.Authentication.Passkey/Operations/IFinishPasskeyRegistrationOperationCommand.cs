@@ -8,7 +8,7 @@ namespace CK.IO.Authentication.Passkey;
 /// passkey of the presented session's user. It requires the Critical level, like the session command.
 /// </summary>
 [Internal]
-public interface IFinishPasskeyRegistrationOperationCommand : ICommand<IPasskeyRegistrationResult>, ICommandAuthCritical, ICommandPresentedSession
+public partial interface IFinishPasskeyRegistrationOperationCommand : ICommand<IPasskeyRegistrationResult>, ICommandAuthCritical, ICommandPresentedSession
 {
     /// <summary>
     /// Gets or sets the passkey registration command (data: it is never executed).

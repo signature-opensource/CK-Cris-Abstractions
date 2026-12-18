@@ -11,6 +11,6 @@ namespace CK.IO.Authentication.Passkey;
 /// of the browser is sent with an <see cref="IPasskeyLoginCommand"/>.
 /// </para>
 /// </summary>
-public interface IStartPasskeyLoginCommand : ICommand<string>, ICommandAuthenticationSession
+public partial interface IStartPasskeyLoginCommand : ICommand<string>, ICommandAuthenticationSession
 {
 }

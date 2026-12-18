@@ -7,7 +7,7 @@ namespace CK.Auth;
 /// Extends the basic <see cref="IAuthUnsafePart"/> to add the <see cref="ActualActorId"/> field.
 /// </summary>
 [CKTypeDefiner]
-public interface IAuthImpersonationPart : IAuthUnsafePart
+public partial interface IAuthImpersonationPart : IAuthUnsafePart
 {
     /// <summary>
     /// Gets or sets the actual actor identifier: the one that is connected, regardless of any impersonation.

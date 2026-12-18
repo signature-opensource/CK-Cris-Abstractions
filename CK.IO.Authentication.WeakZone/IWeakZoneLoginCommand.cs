@@ -9,7 +9,7 @@ namespace CK.IO.Authentication.WeakZone;
 /// An invalid or forbidden zone is an applicative concern: the login is refused by the back-end or the endpoint.
 /// </para>
 /// </summary>
-public interface IWeakZoneLoginCommand : IWeakLoginCommand
+public partial interface IWeakZoneLoginCommand : IWeakLoginCommand
 {
     /// <summary>
     /// Gets or sets the zone identifier of the weak actor.

@@ -16,6 +16,6 @@ namespace CK.Cris;
 /// applied to the specialized part.
 /// </remarks>
 [CKTypeSuperDefiner]
-public interface IEventPart : IEvent, ICrisPocoPart
+public partial interface IEventPart : IEvent, ICrisPocoPart
 {
 }

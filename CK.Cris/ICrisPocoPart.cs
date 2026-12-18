@@ -15,6 +15,6 @@ namespace CK.Cris;
 /// applied to the specialized part.
 /// </remarks>
 [CKTypeSuperDefiner]
-public interface ICrisPocoPart : ICrisPoco
+public partial interface ICrisPocoPart : ICrisPoco
 {
 }

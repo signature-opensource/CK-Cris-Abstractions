@@ -7,7 +7,7 @@ namespace CK.Cris;
 /// Simple model for errors: a list of <see cref="UserMessage"/>.
 /// </summary>
 [ExternalName( "CrisResultError" )]
-public interface ICrisResultError : IPoco
+public partial interface ICrisResultError : IPoco
 {
     /// <summary>
     /// Gets or sets whether the command failed during validation or execution.

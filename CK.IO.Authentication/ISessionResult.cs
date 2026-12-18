@@ -6,7 +6,7 @@ namespace CK.IO.Authentication;
 /// Result of the session commands. The session secrets (the cookies of an HTTP endpoint for instance) never
 /// appear here: they are handled by the receiving endpoint.
 /// </summary>
-public interface ISessionResult : IStandardResultPart
+public partial interface ISessionResult : IStandardResultPart
 {
     /// <summary>
     /// Gets the authentication information.

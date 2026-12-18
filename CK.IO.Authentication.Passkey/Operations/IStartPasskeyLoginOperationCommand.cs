@@ -7,7 +7,7 @@ namespace CK.IO.Authentication.Passkey;
 /// options (JSON).
 /// </summary>
 [Internal]
-public interface IStartPasskeyLoginOperationCommand : ICommand<string>
+public partial interface IStartPasskeyLoginOperationCommand : ICommand<string>
 {
     /// <summary>
     /// Gets or sets the origin of the web page that sent the command, as checked by the endpoint.

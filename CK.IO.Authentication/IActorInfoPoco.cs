@@ -7,7 +7,7 @@ namespace CK.IO.Authentication;
 /// <summary>
 /// Exchangeable description of a <see cref="ActorInfo"/> with its level.
 /// </summary>
-public interface IActorInfoPoco : IPoco
+public partial interface IActorInfoPoco : IPoco
 {
     /// <summary>
     /// Gets or sets the actor identifier.

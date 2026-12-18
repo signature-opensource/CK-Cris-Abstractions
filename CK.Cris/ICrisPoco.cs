@@ -9,7 +9,7 @@ namespace CK.Cris;
 /// are the interfaces to use to define events, commands without result and commands with a result.
 /// </summary>
 [CKTypeSuperDefiner]
-public interface ICrisPoco : IPoco
+public partial interface ICrisPoco : IPoco
 {
     /// <summary>
     /// Gets the <see cref="ICrisPocoModel"/> that describes this Cris poco.

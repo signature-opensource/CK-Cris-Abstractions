@@ -8,7 +8,7 @@ namespace CK.IO.Authentication.Passkey;
 /// presented session and returns its options (JSON). It requires the Critical level, like the session command.
 /// </summary>
 [Internal]
-public interface IStartPasskeyRegistrationOperationCommand : ICommand<string>, ICommandAuthCritical, ICommandPresentedSession
+public partial interface IStartPasskeyRegistrationOperationCommand : ICommand<string>, ICommandAuthCritical, ICommandPresentedSession
 {
     /// <summary>
     /// Gets or sets the start registration command (data: it is never executed; it carries the new passkey's name).

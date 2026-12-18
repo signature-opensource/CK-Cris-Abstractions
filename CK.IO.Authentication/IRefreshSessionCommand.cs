@@ -5,6 +5,6 @@ namespace CK.IO.Authentication;
 /// <summary>
 /// Refreshes the current session: a new token is issued as long as the session is still valid.
 /// </summary>
-public interface IRefreshSessionCommand : ICommand<ISessionResult>, ICommandAuthenticationSession
+public partial interface IRefreshSessionCommand : ICommand<ISessionResult>, ICommandAuthenticationSession
 {
 }

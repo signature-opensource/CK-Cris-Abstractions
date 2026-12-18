@@ -8,7 +8,7 @@ namespace CK.IO.Authentication;
 /// Critical level, like the session command: crossing a party boundary, it needs the user's live proof.
 /// </summary>
 [Internal]
-public interface IImpersonateOperationCommand : ICommand<ISessionOperationResult>, ICommandAuthCritical, ICommandPresentedSession, ICommandNextSessionSecrets
+public partial interface IImpersonateOperationCommand : ICommand<ISessionOperationResult>, ICommandAuthCritical, ICommandPresentedSession, ICommandNextSessionSecrets
 {
     /// <summary>
     /// Gets or sets the identifier of the actor to impersonate.

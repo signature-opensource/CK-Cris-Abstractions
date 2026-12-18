@@ -8,6 +8,6 @@ namespace CK.Auth;
 /// (or <c>Critical</c>).
 /// </summary>
 [CKTypeDefiner]
-public interface ICommandAuthNormal : ICommandAuthUnsafe, IAuthNormalPart
+public partial interface ICommandAuthNormal : ICommandAuthUnsafe, IAuthNormalPart
 {
 }

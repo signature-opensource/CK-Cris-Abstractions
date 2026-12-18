@@ -12,6 +12,6 @@ namespace CK.IO.Authentication;
 /// </para>
 /// </summary>
 [CKTypeDefiner]
-public interface ICommandAuthenticationSession : ICommandEndpointOnly
+public partial interface ICommandAuthenticationSession : ICommandEndpointOnly
 {
 }

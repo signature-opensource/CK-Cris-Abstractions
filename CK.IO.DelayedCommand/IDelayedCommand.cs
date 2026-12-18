@@ -10,7 +10,7 @@ namespace CK.Cris;
 /// execution date, an anonymous caller must not be able to fill the store.
 /// </para>
 /// </summary>
-public interface IDelayedCommand : ICommand, ICommandAuthNormal
+public partial interface IDelayedCommand : ICommand, ICommandAuthNormal
 {
     /// <summary>
     /// Gets or sets the execution date of the <see cref="Command"/>.

@@ -11,7 +11,7 @@ namespace CK.IO.Authentication;
 /// actor is refused: use the <see cref="IClearImpersonationCommand"/>.
 /// </para>
 /// </summary>
-public interface IImpersonateCommand : ICommand<ISessionResult>, ICommandAuthenticationSession, ICommandAuthCritical
+public partial interface IImpersonateCommand : ICommand<ISessionResult>, ICommandAuthenticationSession, ICommandAuthCritical
 {
     /// <summary>
     /// Gets or sets the target actor identifier.

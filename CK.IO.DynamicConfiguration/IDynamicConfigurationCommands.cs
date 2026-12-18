@@ -11,7 +11,7 @@ namespace CK.IO.DynamicConfiguration;
 /// property of an App singleton) and that its configuration doesn't restrict. The change is kept: the application starts
 /// with it, unless its configured value changed since then (the latest decision wins).
 /// </summary>
-public interface IConfigurePropertyCommand : ICommand<ICrisBasicCommandResult>, ICommandTargetParty, ICommandAuthCritical
+public partial interface IConfigurePropertyCommand : ICommand<ICrisBasicCommandResult>, ICommandTargetParty, ICommandAuthCritical
 {
     /// <summary>
     /// Gets or sets the path of the property: the name of its configurable singleton or real object, then its name
@@ -37,14 +37,14 @@ public interface IConfigurePropertyCommand : ICommand<ICrisBasicCommandResult>, 
 /// Lists the properties of an application that can be changed while it runs (<see cref="IConfigurePropertyCommand"/>),
 /// with their current value.
 /// </summary>
-public interface IGetRunPropertiesQCommand : ICommand<IList<IRunPropertyInfo>>, ICommandTargetParty, ICommandAuthCritical
+public partial interface IGetRunPropertiesQCommand : ICommand<IList<IRunPropertyInfo>>, ICommandTargetParty, ICommandAuthCritical
 {
 }
 
 /// <summary>
 /// A property of an application that can be changed while it runs.
 /// </summary>
-public interface IRunPropertyInfo : IPoco
+public partial interface IRunPropertyInfo : IPoco
 {
     /// <summary>
     /// Gets or sets the path of the property ("CrisExecutionHost:ParallelRunnerCount").

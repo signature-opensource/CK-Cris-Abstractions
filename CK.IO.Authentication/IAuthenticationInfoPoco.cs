@@ -15,7 +15,7 @@ namespace CK.IO.Authentication;
 /// authenticated channel.
 /// </para>
 /// </summary>
-public interface IAuthenticationInfoPoco : IPoco
+public partial interface IAuthenticationInfoPoco : IPoco
 {
     /// <summary>
     /// Gets the actor (whatever its level is).

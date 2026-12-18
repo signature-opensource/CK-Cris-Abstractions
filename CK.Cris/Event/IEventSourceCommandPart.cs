@@ -6,7 +6,7 @@ namespace CK.Cris;
 /// Captures a reference to the command that emitted the event.
 /// </summary>
 [CKTypeDefiner]
-public interface IEventSourceCommandPart : IEventPart
+public partial interface IEventSourceCommandPart : IEventPart
 {
     /// <summary>
     /// Gets the <see cref="IAbstractCommand"/> that emitted this event.
