@@ -186,6 +186,21 @@ it is the best text in the repository on *why* the indirection through an ambien
 [`IAmbientValuesCollectCommand`](AmbientValues/IAmbientValuesCollectCommand.cs) is the extreme case
 shipped here: no properties at all, declared purely to name its result type.
 
+The result is the one the command declares, `?` and tuple names included: `ICommand<string>` returns a `string`,
+`ICommand<string?>` a `string?`, and `ICommand<(int Count, string? Name)>` keeps its names. A command handler must
+agree with it, or the setup fails:
+
+- a handler that returns `string?` (or `Task<string?>`) for an `ICommand<string>` is an error: remove the `?`, or
+  declare `ICommand<string?>` when the result can really be null;
+- a handler that returns `(int A, string? B)` for an `ICommand<(int Count, string? Name)>` is an error. A tuple
+  without names is accepted.
+
+Only the declaration is checked, not the value: a handler that returns `null!` for a `string` still sends a null.
+A handler whose nullable context is disabled isn't checked, and only the outer tuple's names are compared.
+
+In TypeScript, the result keeps its nullability but not its tuple names (`ICommand<[number, string?]>`): a result
+travels as an unnamed value tuple, which the client reads as an array.
+
 When the result is a Poco, the handler does not construct it either. `CreateResult` on the command is
 the way, and it is an extension in [`CommandExtension`](Command/CommandExtension.cs):
 
