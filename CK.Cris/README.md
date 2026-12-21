@@ -285,9 +285,10 @@ handle it, each one for itself.
 
 A channel that receives commands from a caller it knows (a remote party) restricts what it reads with a **frontier**: a
 set of Poco compliant types whose roots are written (the commands, the Pocos allowed in a polymorphic field), the Poco
-type system computing its closure. A frontier value is `string|string[]|{ "Types", "ExcludedTypes" }`: a name
-("AllExchangeable", "None" or a named frontier), an assembly qualified type name, the glob of an assembly
-(`"*, CK.IO.UserManagement"`: its public and internal commands and Pocos), a union of them, and the exclusions.
+type system computing its closure. A frontier is a [`CrisFrontierConfiguration`](CrisFrontierConfiguration.cs), always
+an object, `{ "Types": [...], "ExcludedTypes": [...] }`: the union of its `"Types"` minus its `"ExcludedTypes"`, each entry
+a name ("AllExchangeable", "None" or a named frontier), an assembly qualified type name, or the glob of an assembly
+(`"*, CK.IO.UserManagement"`: its public and internal commands and Pocos).
 
 The named frontiers of an App are the `"Frontiers"` of the [`"Cris"` configurable singleton](CrisConfiguration.cs)
 (`CrisConfiguration`), shared by the Apps of a solution through the central `"Defaults": { "App": { "Cris": {...} } }`:
@@ -295,8 +296,8 @@ The named frontiers of an App are the `"Frontiers"` of the [`"Cris"` configurabl
 ```jsonc
 "Cris": {
   "Frontiers": {
-    "Admin": [ "*, CK.IO.UserManagement", "Public" ],
-    "Public": { "Types": "AllExchangeable", "ExcludedTypes": [ "*, CK.IO.AppIdentity.Enlistment" ] }
+    "Admin": { "Types": [ "*, CK.IO.UserManagement", "Public" ] },
+    "Public": { "Types": [ "AllExchangeable" ], "ExcludedTypes": [ "*, CK.IO.AppIdentity.Enlistment" ] }
   }
 }
 ```
