@@ -20,6 +20,7 @@ namespace CK.Cris;
 /// the named frontiers).
 /// </para>
 /// </summary>
+[ConfigurationModel( Defaults = DefaultsMode.Nearest )]
 public sealed class CrisFrontierConfiguration : IConfigurationModel
 {
     /// <summary>
