@@ -9,9 +9,11 @@ namespace CK.IO.Authentication;
 /// endpoint), exchanges the <see cref="Code"/> and opens the session.
 /// <para>
 /// This command is built by the endpoint's callback (for an HTTP endpoint, the GET to which the provider redirects the
-/// browser): a client never sends it.
+/// browser): a client never sends it. It is <see cref="InternalAttribute">[Internal]</see>: a client's frontier never has
+/// it, and it travels to the authentication center in its <see cref="ICompleteRemoteLoginOperationCommand"/>.
 /// </para>
 /// </summary>
+[Internal]
 public partial interface IRemoteLoginCallbackCommand : ICommand<ISessionResult>, ICommandAuthenticationSession
 {
     /// <summary>
